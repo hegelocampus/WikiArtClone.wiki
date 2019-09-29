@@ -19,14 +19,15 @@ column name   | data type | details
 `id`            | int       | not null, primary key
 `name`          | string    | not null, indexed
 `picture_url`   | string    |
-`birth_date`    | date      |
-`death_date`    | date      |
+`birth_date`    | string    | not null, `default: "Unknown"`
+`death_date`    | string    |
 `nationality`   | string    | indexed
 `school`        | string    | indexed
 `field`         | string    | indexed
 `art_movement`  | string    | not null, indexed
 `wiki_url`      | string    |
 - index on `name`, `school`,`field`, and `art_movement`
+- birth_date `default: "Unknown"`
 
 ## `artworks`
 column name | data type | details
