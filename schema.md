@@ -1,5 +1,5 @@
 # Database Schema
-### `users`
+## `users`
 column name     | data type | details
 --------------- | --------- | -------
 id              | int       | not null, primary key
@@ -13,7 +13,7 @@ updated_at      | datetime  | not null
 - index on `email, unique: true`
 - index on `session_token, unique: true`
 
-### `artists`
+## `artists`
 column name   | data type | details
 ------------- | --------- | -------
 id            | int       | not null, primary key
@@ -28,7 +28,7 @@ art_movement  | string    | not null, indexed
 wiki_url      | string    |
 - index on `name`, `school`,`field`, and `art_movement`
 
-### `artworks`
+## `artworks`
 column name | data type | details
 ----------- | --------- | -------
 id          | int       | not null, primary key
@@ -42,14 +42,14 @@ famous      | boolean   | not null, indexed, default: false
 - `belongs_to :genre`
 - date will just hold a year as its value
 
-### `genres`
+## `genres`
 column name | data type | details
 ----------- | --------- | -------
 id          | int       | not null, primary key
 name        | string    | not null, indexed
 - `has_many :artworks`
 
-### `artwork_styles`
+## `artwork_styles`
 column name | data type | details
 ----------- | --------- | -------
 id          | int       | not null, primary key
@@ -59,7 +59,7 @@ style_id    | int       | not null, indexed, foreign key
 - `style_id` references `styles`
 - index on `[:artwork_id, :style_id], unique: true`
 
-### `styles`
+## `styles`
 column name | data type | details
 ----------- | --------- | -------
 id          | int       | not null, primary key
@@ -67,7 +67,7 @@ style_name  | string    | not null, indexed, unique
 - index on `style_name, unique: true`
 - `has_many :artworks through: :artwork_styles, source: :artwork_id`
 
-### `albums`
+## `albums`
 column name | data type | details
 ----------- | --------- | -------
 id          | int       | not null, primary key
@@ -77,7 +77,7 @@ user_id     | int       | not null, indexed, foreign key
   - A user cannot have more than one album with the same name but multiple users can have albums that share a name
 - `user_id` references `users`
 
-### `album_artworks`
+## `album_artworks`
 column name | data type | details
 ----------- | --------- | -------
 id          | int       | not null, primary key

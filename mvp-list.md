@@ -1,4 +1,4 @@
-# MVP list
+# MVP List
 WikiArt is an online art database that allows users view artists and artworks based on different categories, as well as add additional artists and artworks
 ### 1. Hosting on Heroku
 ### 2. New account creation, login, and guest/demo login
