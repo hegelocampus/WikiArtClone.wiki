@@ -1,0 +1,88 @@
+# Database Schema
+### `users`
+column name     | data type | details
+--------------- | --------- | -------
+id              | int       | not null, primary key
+username        | string    | not null, indexed, unique
+email           | string    | not null, indexed, unique
+password_digest | string    | not null
+session_token   | string    | not null, indexed, unique
+created_at      | datetime  | not null
+updated_at      | datetime  | not null
+- index on `username, unique: true`
+- index on `email, unique: true`
+- index on `session_token, unique: true`
+
+### `artists`
+column name   | data type | details
+------------- | --------- | -------
+id            | int       | not null, primary key
+name          | string    | not null, indexed
+picture_url   | string    |
+birth_date    | date      |
+death_date    | date      |
+nationality   | string    | indexed
+school        | string    | indexed
+field         | string    | indexed
+art_movement  | string    | not null, indexed
+wiki_url      | string    |
+- index on `name`, `school`,`field`, and `art_movement`
+
+### `artworks`
+column name | data type | details
+----------- | --------- | -------
+id          | int       | not null, primary key
+name        | string    | not null, indexed, default: "Untitled"
+date        | int       | not null, indexed
+genre_id    | int       | not null, indexed, foreign key
+famous      | boolean   | not null, indexed, default: false
+- name `default: "Untitled"`
+- index on `name`, `date`, `genre`, and `famous`
+- `has_many :styles through: :artwork_styles, source: :style_id`
+- `belongs_to :genre`
+- date will just hold a year as its value
+
+### `genres`
+column name | data type | details
+----------- | --------- | -------
+id          | int       | not null, primary key
+name        | string    | not null, indexed
+- `has_many :artworks`
+
+### `artwork_styles`
+column name | data type | details
+----------- | --------- | -------
+id          | int       | not null, primary key
+artwork_id  | int       | not null, indexed, foreign key
+style_id    | int       | not null, indexed, foreign key
+- `artwork_id` references `artworks`
+- `style_id` references `styles`
+- index on `[:artwork_id, :style_id], unique: true`
+
+### `styles`
+column name | data type | details
+----------- | --------- | -------
+id          | int       | not null, primary key
+style_name  | string    | not null, indexed, unique
+- index on `style_name, unique: true`
+- `has_many :artworks through: :artwork_styles, source: :artwork_id`
+
+### `albums`
+column name | data type | details
+----------- | --------- | -------
+id          | int       | not null, primary key
+name        | string    | not null, indexed
+user_id     | int       | not null, indexed, foreign key
+- index on `[:name, :user_id], unique: true`
+  - A user cannot have more than one album with the same name but multiple users can have albums that share a name
+- `user_id` references `users`
+
+### `album_artworks`
+column name | data type | details
+----------- | --------- | -------
+id          | int       | not null, primary key
+album_id    | int       | not null, indexed, foreign key
+artwork_id  | int       | not null, indexed, foreign key
+- `album_id` references `albums`
+- `artwork_id` references `artworks`
+- index on `[:album_id, :artwork_id], unique: true`
