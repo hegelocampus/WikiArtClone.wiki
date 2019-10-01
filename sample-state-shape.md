@@ -16,7 +16,7 @@
       field: "painting",
       wikipedia: "/wiki/Morris_Graves",
       imgUrl: "/imgs/morris_graves_profile.jpg",
-      profileCaption: "Morris Graves in His Leek Garden" by Imogen Cunningham, 1973"
+      profileCaption: "\"Morris Graves in His Leek Garden\" by Imogen Cunningham, 1973'
       artistArtworks: {
         1: {
           id: 1,
