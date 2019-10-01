@@ -1,1 +1,1 @@
-Welcome to the full_stack_project wiki!
+Welcome to the Wiki Art Clone!

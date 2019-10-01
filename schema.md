@@ -16,29 +16,33 @@ column name     | data type | details
 ## `artists`
 column name   | data type | details
 ------------- | --------- | -------
-`id`            | int       | not null, primary key
-`name`          | string    | not null, indexed
-`picture_url`   | string    |
-`birth_date`    | string    | not null, `default: "Unknown"`
-`death_date`    | string    |
-`nationality`   | string    | indexed
-`school`        | string    | indexed
-`field`         | string    | indexed
-`art_movement`  | string    | not null, indexed
-`wiki_url`      | string    |
+`id`             | int       | not null, primary key
+`name`           | string    | not null, indexed
+`picture_url`    | string    |
+`picture_caption | string    |
+`birth_date`     | string    | not null, `default: "Unknown"`
+`death_date`     | string    |
+`nationality`    | string    |
+`school`         | string    | indexed
+`field`          | string    | indexed
+`art_movement`   | string    | not null, indexed
+`wiki_url`       | string    |
 - index on `name`, `school`,`field`, and `art_movement`
-- birth_date `default: "Unknown"`
+- `birth_date default: "Unknown"`
+- `art_movement` is imperative because the artist's url will be nested within their `art_movement`
 
 ## `artworks`
 column name | data type | details
 ----------- | --------- | -------
 `id`          | int       | not null, primary key
 `name`        | string    | not null, indexed, default: "Untitled"
-`date`        | int       | not null, indexed
-`genre_id`    | int       | not null, indexed, foreign key
+`date`        | int       | indexed
+`location`    | string    |
+`genre_id`    | int       | not null, indexed, foreign key 
 `famous`      | boolean   | not null, indexed, default: false
 - name `default: "Untitled"`
 - index on `name`, `date`, `genre`, and `famous`
+- `genre_id` references `genre`
 - `has_many :styles through: :artwork_styles, source: :style_id`
 - `belongs_to :genre`
 - date will just hold a year as its value
@@ -58,7 +62,7 @@ column name | data type | details
 `style_id`    | int       | not null, indexed, foreign key
 - `artwork_id` references `artworks`
 - `style_id` references `styles`
-- index on `[:artwork_id, :style_id], unique: true`
+- index on `:artwork_id, :style_id`
 
 ## `styles`
 column name | data type | details
@@ -72,7 +76,7 @@ column name | data type | details
 column name | data type | details
 ----------- | --------- | -------
 `id`          | int       | not null, primary key
-`name`        | string    | not null, indexed
+`name`        | string    | not null
 `user_id`     | int       | not null, indexed, foreign key
 - index on `[:name, :user_id], unique: true`
   - A user cannot have more than one album with the same name but multiple users can have albums that share a name
