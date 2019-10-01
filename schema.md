@@ -16,16 +16,17 @@ column name     | data type | details
 ## `artists`
 column name   | data type | details
 ------------- | --------- | -------
-`id`            | int       | not null, primary key
-`name`          | string    | not null, indexed
-`picture_url`   | string    |
-`birth_date`    | string    | not null, `default: "Unknown"`
-`death_date`    | string    |
-`nationality`   | string    |
-`school`        | string    | indexed
-`field`         | string    | indexed
-`art_movement`  | string    | not null, indexed
-`wiki_url`      | string    |
+`id`             | int       | not null, primary key
+`name`           | string    | not null, indexed
+`picture_url`    | string    |
+`picture_caption | string    |
+`birth_date`     | string    | not null, `default: "Unknown"`
+`death_date`     | string    |
+`nationality`    | string    |
+`school`         | string    | indexed
+`field`          | string    | indexed
+`art_movement`   | string    | not null, indexed
+`wiki_url`       | string    |
 - index on `name`, `school`,`field`, and `art_movement`
 - `birth_date default: "Unknown"`
 - `art_movement` is imperative because the artist's url will be nested within their `art_movement`
@@ -35,8 +36,9 @@ column name | data type | details
 ----------- | --------- | -------
 `id`          | int       | not null, primary key
 `name`        | string    | not null, indexed, default: "Untitled"
-`date`        | int       | not null, indexed
-`genre_id`    | int       | not null, indexed, foreign key
+`date`        | int       | indexed
+`location`    | string    |
+`genre_id`    | int       | not null, indexed, foreign key 
 `famous`      | boolean   | not null, indexed, default: false
 - name `default: "Untitled"`
 - index on `name`, `date`, `genre`, and `famous`
