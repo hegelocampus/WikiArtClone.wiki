@@ -1,4 +1,4 @@
-```json
+```jsonc
 {
   entities: {
     user: {
