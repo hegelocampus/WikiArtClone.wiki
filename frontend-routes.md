@@ -1,0 +1,51 @@
+# Frontend Routes
+- `Root`
+  - `App`
+    - `NavBar`
+    - (main component goes here)
+    - `Footer`
+
+The following routes, defined in App, will render components between NavBar and Footer.
+
+- `/`
+  - `Splash`
+- `/login`
+  - `SessionForm`
+- `/signup`
+  - `SessionForm`
+- `/:artist`
+  - `ArtistComponent`
+	- `ArtistInfo`
+	- `ArtistsPaintings`
+	  - Comprised of artist's famous and artist's and artist's featured artworks
+	- `RelatedArtists`
+	- The following will replace `ArtistInfo` if the url is matched
+	  - `/:artist/:artwork`
+		- `ArtworkInfo`
+- `/edit/new`
+  - `AddArtistForm`
+- `/edit/:artist/new`
+  - `AddArtworkForm`
+- `/edit/:artist`
+  - `ArtistUpdateForm`
+- `/edit/:artist/:artwork`
+  - `ArtworkUpdateForm`
+- `for { x in [art-movement, school, genre, field, nationality, century, art-institution]} do`
+  - `/artists-by-${ x }`
+	- `ArtistSelectorsIndex`
+  - `/paintings-by-x/:x-object`
+	- `ArtistSelections`
+	- e.g., `/artists-by-art-movement/conceptual-art`
+- `for{ x in [style, genre, media]} do`
+  - `/paintings-by-${ x }`
+	- `PaintingSelectorsIndex`
+  - `/paintings-by-x/:x-object`
+	- `PaintingSelections`
+	- e.g., `/paintings-by-style/dada`
+- `/profile/:userId`
+  - `ProfileComponent`
+- `/profile/:userId/albums`
+  - `AlbumIndex`
+#### Notes:
+- It would be great if I could combine my artist and paintings into a single component or delegate much of the work of those components to component utils
+- The form to add and edit artists and artworks will be a shared util component that will piece together pre-constructed pieces of the form
