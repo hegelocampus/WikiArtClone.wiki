@@ -14,14 +14,14 @@ The following routes, defined in App, will render components between NavBar and 
 - `/signup`
   - `SessionForm`
 - `/:artist`
-  - `ArtistComponent`
+  - `DisplayComponent`
 	- `ArtistInfo`
-	- `ArtistsPaintings`
+    - The following will replace the `ArtistInfo` block if the url is matched
+      - `/:artist/:artwork`
+      - `ArtworkInfo`
+    - `ArtistsPaintings`
+    - `RelatedArtists`
 	  - Comprised of artist's famous and artist's and artist's featured artworks
-	- `RelatedArtists`
-	- The following will replace `ArtistInfo` if the url is matched
-	  - `/:artist/:artwork`
-		- `ArtworkInfo`
 - `/edit/new`
   - `AddArtistForm`
 - `/edit/:artist/new`
