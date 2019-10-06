@@ -1,18 +1,15 @@
 ```jsonc
 {
   entities: {
-    user: {
+    users: {
+      42: {
         id: 42,
         username: "you_tell_me",
-    }
-    artist: {
-          },
-    artwork: {
-      id: 2,
-      title: "Chalice",
-      date: '1941',
-      artistId: 35,
-      related-artworks: [10, 11]
+      },
+      3: {
+        id: 3,
+        username: "someone",
+      }
     },
     artists: {
       11: {
@@ -45,7 +42,7 @@
         wikipedia: "/wiki/Morris_Graves",
         imgUrl: "/imgs/morris_graves_profile.jpg",
         profileCaption: "\"Morris Graves in His Leek Garden\" by Imogen Cunningham, 1973'
-        artistArtworks: [1, 2, 3],
+        artworks: [1, 2, 3],
       }
       40: {
         id: 40,
@@ -66,49 +63,44 @@
       },
       2: {
         id: 2,
+        artistId: 35,
         title: "Surf and Bird",
         date: '1940',
-        authorId: 35,
       },
       3: {
-        id: 2,
+        id: 3,
+        artistId: 35,
         title: "Chalice",
         date: '1941',
-        authorId: 35,
+        related-artworks: [10, 11]
       },
       10: {
-        artist: {
-          id: 40,
-          name: chuck_close
-        }
+        id: 10,
+        artistId: 40,
         title: "Big Self-Portrait",
         date: '1968'
       },
       11: {
-        artist: {
-          id: 29,
-          name: "aurel_cojan"
-        }
+        id: 11,
+        artistId: 29,
         title: "Abstraction",
         date: '1999'
-      },
+      }
       12: {
-        artist: {
-          id: 83,
-          name: "henri_martin"
-        }
+        id: 12,
+        artistId: 83,
         title: "Labastide du Vert - Morning Effect",
         date: '1900'
       },
-    }
+    },
+    
   },
   ui: {
     loading: true/false
   },
   errors: {
     login: ["Incorrect username/password combination"],
-    artistForm: ["please include an artist name"],
+    form: ["please include an artist name"]
   },
   session: { currentUserId: 25 }
 }
-```
