@@ -72,7 +72,7 @@
         artistId: 35,
         title: "Chalice",
         date: '1941',
-        related-artworks: [10, 11]
+        relatedArtworkIds: [10, 11]
       },
       10: {
         id: 10,
@@ -93,7 +93,36 @@
         date: '1900'
       },
     },
-    
+    artworkSelectors: {
+      media: {
+        30: {
+          id: 30,
+          name: "plaster"
+        }
+      }
+    }
+    artistSelectors: {
+      nationality: {
+        30: {
+          id: 30,
+          name: "swedish"
+        },
+        22: {
+          id: 22,
+          name: "icelandic"
+        }
+      },
+      movement: {
+        30: {
+          id: 30,
+          name: "junk_art",
+        },
+        22, {
+          id: 22,
+          name: "cubism"
+        }
+      }
+    }
   },
   ui: {
     loading: true/false
