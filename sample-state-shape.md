@@ -5,12 +5,27 @@
       42: {
         id: 42,
         username: "you_tell_me",
+        albums: [41, 87, 33]
       },
       3: {
         id: 3,
         username: "someone",
       }
     },
+    albums: {
+      41: {
+        id: 41,
+        name: "favorites",
+        user_id: 42,
+        artwork_ids: [1, 2, 3, 4],
+      },
+      87: {
+        id: 87,
+        name: "Cool Art",
+        user_id: 42,
+        artwork_ids: [82, 49, 55, 18],
+      },
+    }
     artists: {
       11: {
         id: 11,
