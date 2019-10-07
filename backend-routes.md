@@ -19,11 +19,8 @@
 - `PATCH /api/artists/:id` - edit an existing artist
 - `DELETE /api/artists/:id` - an artist, requires that the current user added the artist
 
-### [art-movement, school, genre, field, nationality, century, art-institution] for each item
-- `GET /api/x` - returns item index
-
-### [style, genre, media] for each item
-- `GET /api/x` - returns item index
+### [art-movement, school, genre, field, nationality, century, art-institution, style, genre, media] for each item
+- `GET /api/item` - returns item index
 
 ### `artworks'
 - `GET /api/artworks` - returns relevant artworks (selected based on page's context, e.g., renaissance artworks)
