@@ -22,7 +22,7 @@
 ### [art-movement, school, genre, field, nationality, century, art-institution, style, genre, media] for each item
 - `GET /api/item` - returns item index
 
-### `artworks'
+### `artworks`
 - `GET /api/artworks` - returns relevant artworks (selected based on page's context, e.g., renaissance artworks)
   - Will accept selectors for the following: style, genre, media
 - `GET /api/artists/:artist_id/artworks` - returns the artworks of a particular artist
