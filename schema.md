@@ -30,7 +30,7 @@ column name       | data type | details
 - `birth_date default: "Unknown"`
 - `art_movement` is imperative because the artist's url will be nested within their `art_movement`
 
-## `nationalities', 'schools', 'fields', and 'art_movements'
+## `nationalities`, `schools`, `fields`, and `art_movements`
 column name | data type | details
 ----------- | --------- | -------
 `id`          | int       | not null, primary key
@@ -62,7 +62,7 @@ column name      | data type | details
 `imageable_id`   | int       | not null, indexed, foreign key, polymorphic
 `imageable_type` | string    | not null, indexed
 - `imageable_id` references `artists` and `artworks`
-- index on [:imageable_type, :imageable_id]
+- index on `[:imageable_type, :imageable_id]`
 
 
 ## `genres`
