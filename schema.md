@@ -18,8 +18,6 @@ column name   | data type | details
 ------------- | --------- | -------
 `id`             | int       | not null, primary key
 `name`           | string    | not null, indexed
-`picture_url`    | string    |
-`picture_caption | string    |
 `birth_date`     | string    | not null, `default: "Unknown"`
 `death_date`     | string    |
 `nationality`    | string    |
@@ -46,6 +44,18 @@ column name | data type | details
 - `has_many :styles through: :artwork_styles, source: :style_id`
 - `belongs_to :genre`
 - date will just hold a year as its value
+
+## `images`
+column name      | data type | details
+---------------- | --------- | -------
+`id`             | int       | not null, primary key
+`url`            | string    | not null, indexed
+`caption`        | string    | 
+`imageable_id`   | int       | not null, indexed, foreign key, polymorphic
+`imageable_type` | string    | not null, indexed
+- `imageable_id` references `artists` and `artworks`
+- index on [:imageable_type, :imageable_id]
+
 
 ## `genres`
 column name | data type | details
