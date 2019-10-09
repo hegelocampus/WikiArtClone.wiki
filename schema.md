@@ -14,20 +14,28 @@ column name     | data type | details
 - index on `session_token, unique: true`
 
 ## `artists`
-column name   | data type | details
-------------- | --------- | -------
-`id`             | int       | not null, primary key
-`name`           | string    | not null, indexed
-`birth_date`     | string    | not null, `default: "Unknown"`
-`death_date`     | string    |
-`nationality`    | string    |
-`school`         | string    | indexed
-`field`          | string    | indexed
-`art_movement`   | string    | not null, indexed
-`wiki_url`       | string    |
+column name       | data type | details
+----------------- | --------- | -------
+`id`              | int       | not null, primary key
+`name`            | string    | not null, indexed
+`birth_date`      | string    | not null, `default: "Unknown"`
+`death_date`      | string    |
+`wiki_url`        | string    |
+`nationality_id`  | string    |
+`school_id`       | string    | indexed
+`field_id`        | string    | indexed
+`art_movement_id` | string    | not null, indexed
+
 - index on `name`, `school`,`field`, and `art_movement`
 - `birth_date default: "Unknown"`
 - `art_movement` is imperative because the artist's url will be nested within their `art_movement`
+
+## `nationalities', 'schools', 'fields', and 'art_movements'
+column name | data type | details
+----------- | --------- | -------
+`id`          | int       | not null, primary key
+`name`        | string    | not null, indexed
+- `has_many :artists`
 
 ## `artworks`
 column name | data type | details
